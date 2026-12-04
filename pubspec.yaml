@@ -1,0 +1,69 @@
+name: mapli
+description: Mapli video editor
+publish_to: none
+version: 0.5.0+5
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  photo_manager: ^3.6.0
+  video_player: ^2.9.0
+  path_provider: ^2.1.0
+  # Community-maintained fork of the retired ffmpeg_kit_flutter (see README)
+  ffmpeg_kit_flutter_new: 4.6.1
+  # only used by the "Add font" button (system file picker, works offline)
+  file_picker: ^13.4.1
+  # Lottie renderer for the online animation library (LottieFiles)
+  lottie: ^3.1.2
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/emoji/apple/
+  fonts:
+    - family: fa_baran
+      fonts:
+        - asset: assets/fonts/baran.ttf
+    - family: fa_hamed
+      fonts:
+        - asset: assets/fonts/hamed.ttf
+    - family: fa_arab_style
+      fonts:
+        - asset: assets/fonts/arab_style.ttf
+    - family: fa_farnaz
+      fonts:
+        - asset: assets/fonts/farnaz.ttf
+    - family: fa_fantezi
+      fonts:
+        - asset: assets/fonts/fantezi.ttf
+    - family: fa_plasma
+      fonts:
+        - asset: assets/fonts/plasma.ttf
+    - family: fa_kolak
+      fonts:
+        - asset: assets/fonts/kolak.ttf
+    - family: en_base9
+      fonts:
+        - asset: assets/fonts/base9b.otf
+    - family: en_base9sc
+      fonts:
+        - asset: assets/fonts/base9sc_b.otf
+    - family: en_base9sc_i
+      fonts:
+        - asset: assets/fonts/base9sc_bi.otf
+    - family: en_helvetica_ext
+      fonts:
+        - asset: assets/fonts/helvetica_ext.ttf
+    - family: en_hoefler
+      fonts:
+        - asset: assets/fonts/hoefler.otf
+    - family: en_klavika
+      fonts:
+        - asset: assets/fonts/klavika.otf
+    - family: en_minecraft
+      fonts:
+        - asset: assets/fonts/minecraft.ttf
+    - family: en_qlm
+      fonts:
+        - asset: assets/fonts/qlm.ttf
