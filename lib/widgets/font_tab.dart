@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import '../models/item.dart';
 import '../services/editor_controller.dart';
@@ -85,7 +86,7 @@ class _FontTabState extends State<FontTab> {
                     borderRadius: BorderRadius.circular(15),
                     border: Border.all(color: sub == i ? kCyan : Colors.transparent),
                   ),
-                  child: Text(_names[i],
+                  child: Tx(_names[i],
                       style: TextStyle(
                           fontSize: 12, color: sub == i ? kCyan : Colors.white70)),
                 ),
@@ -100,11 +101,11 @@ class _FontTabState extends State<FontTab> {
             OutlinedButton.icon(
               onPressed: _add,
               icon: const Icon(Icons.add, size: 18, color: kYellow),
-              label: const Text('Add font', style: TextStyle(color: Colors.white)),
+              label: const Tx('Add font', style: TextStyle(color: Colors.white)),
             ),
             const SizedBox(width: 10),
             Expanded(
-                child: Text(msg ?? '.ttf / .otf',
+                child: Tx(msg ?? '.ttf / .otf',
                     style: TextStyle(
                         fontSize: 12,
                         color: msg == null ? Colors.white38 : Colors.redAccent))),
@@ -119,7 +120,7 @@ class _FontTabState extends State<FontTab> {
                   final list = _entries();
                   if (list.isEmpty) {
                     return const Center(
-                        child: Text('No fonts here yet',
+                        child: Tx('No fonts here yet',
                             style: TextStyle(color: Colors.white38)));
                   }
                   return ListView.builder(
@@ -151,7 +152,7 @@ class _FontTabState extends State<FontTab> {
           ),
           child: Row(children: [
             Expanded(
-              child: Text(e.label,
+              child: Tx(e.label,
                   key: ValueKey('${e.family}_${FontRegistry.loadedGen}'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

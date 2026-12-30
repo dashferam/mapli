@@ -1,8 +1,8 @@
 import 'dart:io';
+import '../services/anim_library.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:video_player/video_player.dart';
 import '../models/fx.dart';
 import '../models/item.dart';
@@ -104,51 +104,8 @@ _Framed? framed(Item it, VideoPlayerController? c) {
   return _Framed(w, s);
 }
 
-Widget _animate(Item it, int local, Widget child) {
-  double op = 1, zs = 1;
-  if (it.animIn != 'none') {
-    final p = (local / 500).clamp(0.0, 1.0);
-    if (it.animIn == 'fade') op *= p;
-    if (it.animIn == 'zoom') zs += .3 * (1 - p);
-  }
-  if (it.animOut != 'none') {
-    final q = ((it.durMs - local) / 500).clamp(0.0, 1.0);
-    if (it.animOut == 'fade') op *= q;
-    if (it.animOut == 'zoom') zs += .3 * (1 - q);
-  }
-  if (zs != 1) child = Transform.scale(scale: zs, child: child);
-  if (op < 1) child = Opacity(opacity: op, child: child);
-  return _lottieOverlay(it, local, child);
-}
-
-/// Downloaded Lottie animation layered over the clip during its first
-/// (slot "in") or last (slot "out") 1.5 s. Preview only for now.
-const _lottieMs = 1500;
-Widget _lottieOverlay(Item it, int local, Widget child) {
-  if (it.lottiePath.isEmpty) return child;
-  double p;
-  if (it.lottieSlot == 'fx') {
-    p = (local % 2000) / 2000.0; // loops for the whole clip
-  } else if (it.lottieSlot == 'in') {
-    if (local >= _lottieMs) return child;
-    p = local / _lottieMs;
-  } else {
-    final st = it.durMs - _lottieMs;
-    if (local < st) return child;
-    p = (local - st) / _lottieMs;
-  }
-  final f = File(it.lottiePath);
-  if (!f.existsSync()) return child;
-  return Stack(alignment: Alignment.center, children: [
-    child,
-    Positioned.fill(
-        child: IgnorePointer(
-            child: Lottie.file(f,
-                controller: AlwaysStoppedAnimation(p.clamp(0.0, 1.0)),
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
-  ]);
-}
+Widget _animate(Item it, int local, Widget child) =>
+    animWrap(it.animIn, it.animOut, local, it.durMs, child);
 
 class PreviewView extends StatefulWidget {
   final EditorController ctl;
@@ -195,20 +152,6 @@ class _PreviewViewState extends State<PreviewView> {
                           ]))))),
         ]);
         break;
-      case 'zoompunch':
-        final tz = widget.ctl.engine.time.value / 1000.0;
-        w = Transform.scale(scale: 1 + .1 * (.5 + .5 * math.sin(tz * 8)), child: w);
-        break;
-      case 'flash':
-        final tf = widget.ctl.engine.time.value / 1000.0;
-        final fa = .6 * math.pow(math.max(0.0, math.sin(tf * 6)), 8).toDouble();
-        w = Stack(fit: StackFit.passthrough, children: [
-          w,
-          Positioned.fill(
-              child: IgnorePointer(
-                  child: ColoredBox(color: Colors.white.withOpacity(fa.clamp(0.0, 1.0))))),
-        ]);
-        break;
       case 'shake':
         final t = widget.ctl.engine.time.value / 1000.0;
         w = Transform.translate(
@@ -237,17 +180,6 @@ class _PreviewViewState extends State<PreviewView> {
           height: oh,
           child: FittedBox(
               fit: BoxFit.fill, child: SizedBox.fromSize(size: fr.s, child: fr.w)));
-    }
-    if (it.keyBlack) {
-      // alpha = brightness, so black becomes transparent (screen-like look)
-      child = ColorFiltered(
-          colorFilter: const ColorFilter.matrix(<double>[
-            1, 0, 0, 0, 0,
-            0, 1, 0, 0, 0,
-            0, 0, 1, 0, 0,
-            .299 * 2.2, .587 * 2.2, .114 * 2.2, 0, 0,
-          ]),
-          child: child);
     }
     if (it.opacity < 1) child = Opacity(opacity: it.opacity, child: child);
     child = _animate(it, local, child);

@@ -1,3 +1,5 @@
+import 'settings.dart';
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import '../models/item.dart';
 import '../services/media_service.dart';
@@ -71,10 +73,10 @@ class _HomePageState extends State<HomePage> {
         context: context,
         builder: (c) => AlertDialog(
               backgroundColor: kPanel,
-              title: const Text('Delete project?'),
+              title: const Tx('Delete project?'),
               actions: [
-                TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-                TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+                TextButton(onPressed: () => Navigator.pop(c, false), child: const Tx('Cancel')),
+                TextButton(onPressed: () => Navigator.pop(c, true), child: const Tx('Delete')),
               ],
             ));
     if (ok == true) {
@@ -89,10 +91,10 @@ class _HomePageState extends State<HomePage> {
           Row(children: const [
             Icon(Icons.eco, color: kYellow, size: 30),
             SizedBox(width: 8),
-            Text('Mapli', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            Tx('Mapli', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           ]),
           const Spacer(),
-          const Text('Get started',
+          const Tx('Get started',
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           GestureDetector(
@@ -104,7 +106,7 @@ class _HomePageState extends State<HomePage> {
               child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.add_circle, size: 40),
                 SizedBox(height: 8),
-                Text('New video', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                Tx('New video', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
               ]),
             ),
           ),
@@ -115,7 +117,7 @@ class _HomePageState extends State<HomePage> {
   Widget _projects() {
     if (!loaded) return const Center(child: CircularProgressIndicator(color: kCyan));
     if (projects.isEmpty) {
-      return const Center(child: Text('No projects yet', style: TextStyle(color: Colors.white54)));
+      return const Center(child: Tx('No projects yet', style: TextStyle(color: Colors.white54)));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(14),
@@ -135,8 +137,8 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(8),
                   child: AssetThumb(assetId: p.thumbAssetId, size: 128)),
             ),
-            title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text('${fmtMs(p.totalMs)}  •  $n clip${n == 1 ? '' : 's'}',
+            title: Tx(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            subtitle: Tx('${fmtMs(p.totalMs)}  •  $n clip${n == 1 ? '' : 's'}',
                 style: const TextStyle(color: Colors.white54)),
             trailing: IconButton(
                 icon: const Icon(Icons.delete_outline), onPressed: () => _delete(p)),
@@ -159,9 +161,15 @@ class _HomePageState extends State<HomePage> {
             stops: [0, .45, .85],
           ),
         ),
-        child: SafeArea(child: tab == 0 ? _home() : _projects()),
+        child: SafeArea(
+            child: Stack(children: [
+          tab == 0 ? _home() : _projects(),
+          if (tab == 0) Positioned(top: 4, right: 4, child: settingsButton(context)),
+        ])),
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: ValueListenableBuilder(
+        valueListenable: L.rev,
+        builder: (_, __, ___) => NavigationBar(
         backgroundColor: kPanel,
         indicatorColor: alpha(kPurple, .4),
         selectedIndex: tab,
@@ -169,11 +177,11 @@ class _HomePageState extends State<HomePage> {
           setState(() => tab = i);
           if (i == 1) _reload();
         },
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.content_cut), label: 'Edit'),
-          NavigationDestination(icon: Icon(Icons.folder_outlined), label: 'Projects'),
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.content_cut), label: L.tr('Edit')),
+          NavigationDestination(icon: Icon(Icons.folder_outlined), label: L.tr('Projects')),
         ],
-      ),
+      )),
     );
   }
 }

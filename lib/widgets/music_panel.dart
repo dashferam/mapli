@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -255,7 +256,7 @@ class _MusicPanelState extends State<_MusicPanel> {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 6, 6, 0),
         child: Row(children: [
-          const Text('Music', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+          const Tx('Music', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
           const Spacer(),
           IconButton(
             tooltip: 'Add a song from Files',
@@ -272,7 +273,7 @@ class _MusicPanelState extends State<_MusicPanel> {
       if (msg != null)
         Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Text(msg!, style: const TextStyle(color: Colors.redAccent, fontSize: 12)),
+          child: Tx(msg!, style: const TextStyle(color: Colors.redAccent, fontSize: 12)),
         ),
       const Divider(height: 1, color: Colors.white12),
       Expanded(child: _list()),
@@ -313,7 +314,7 @@ class _MusicPanelState extends State<_MusicPanel> {
           _coverBox(null),
           const SizedBox(width: 12),
           const Expanded(
-              child: Text('Pick a song from the list',
+              child: Tx('Pick a song from the list',
                   style: TextStyle(color: Colors.white54))),
         ]),
       );
@@ -334,7 +335,7 @@ class _MusicPanelState extends State<_MusicPanel> {
               child: SizedBox(
                 height: 84,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.title,
+                  Tx(t.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
@@ -353,13 +354,13 @@ class _MusicPanelState extends State<_MusicPanel> {
             // total length (left) and elapsed time (right)
             ValueListenableBuilder<int>(
               valueListenable: mp.dur,
-              builder: (_, d, __) => Text(mmss(d),
+              builder: (_, d, __) => Tx(mmss(d),
                   style: const TextStyle(fontSize: 12, color: Colors.white70)),
             ),
             const Spacer(),
             ValueListenableBuilder<int>(
               valueListenable: mp.posMs,
-              builder: (_, p, __) => Text(mmss(p),
+              builder: (_, p, __) => Tx(mmss(p),
                   style: const TextStyle(fontSize: 12, color: Colors.white70)),
             ),
           ]),
@@ -369,7 +370,7 @@ class _MusicPanelState extends State<_MusicPanel> {
             child: ElevatedButton.icon(
               onPressed: _use,
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add to timeline'),
+              label: const Tx('Add to timeline'),
             ),
           ),
         ]),
@@ -406,13 +407,13 @@ class _MusicPanelState extends State<_MusicPanel> {
     if (granted == false) {
       return Center(
           child: ElevatedButton(
-              onPressed: PhotoManager.openSetting, child: const Text('Allow audio access')));
+              onPressed: PhotoManager.openSetting, child: const Tx('Allow audio access')));
     }
     final n = mp.imports.length;
     final total = n + pager.items.length;
     if (total == 0) {
       return const Center(
-          child: Text('No songs found.\nUse the folder icon to add one from Files.',
+          child: Tx('No songs found.\nUse the folder icon to add one from Files.',
               textAlign: TextAlign.center, style: TextStyle(color: Colors.white54)));
     }
     return ValueListenableBuilder<MusicTrack?>(
@@ -450,13 +451,13 @@ class _MusicPanelState extends State<_MusicPanel> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(t.title,
+                  child: Tx(t.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: sel ? kCyan : Colors.white)),
                 ),
                 if (t.durMs > 0)
-                  Text(mmss(t.durMs),
+                  Tx(mmss(t.durMs),
                       style: const TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
             ),

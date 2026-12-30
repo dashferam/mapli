@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -279,7 +280,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
           if (error != null)
             Padding(
                 padding: const EdgeInsets.all(6),
-                child: Text(error!, style: const TextStyle(color: Colors.redAccent, fontSize: 12))),
+                child: Tx(error!, style: const TextStyle(color: Colors.redAccent, fontSize: 12))),
           _bottom(),
         ]),
       ),
@@ -293,7 +294,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
       child: Row(children: [
         // leave Remove BG without changes
         IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.pop(context)),
-        const Text('Remove BG', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        const Tx('Remove BG', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
         const Spacer(),
         // faint when there is nothing to undo / redo
         IconButton(
@@ -313,7 +314,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
                     width: 16,
                     height: 16,
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                : const Text('Done', style: TextStyle(fontWeight: FontWeight.w600)),
+                : const Tx('Done', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ),
       ]),
@@ -430,7 +431,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(ic, size: 28, color: kCyan),
             const SizedBox(height: 6),
-            Text(name, style: const TextStyle(fontSize: 12)),
+            Tx(name, style: const TextStyle(fontSize: 12)),
           ]),
         ),
       );
@@ -450,13 +451,13 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
           ),
         ),
         const SizedBox(width: 10),
-        Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        Tx(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         const Spacer(),
         if (tab < 2)
           ElevatedButton.icon(
             onPressed: _tmp == null ? null : _apply,
             icon: const Icon(Icons.check, size: 18),
-            label: const Text('Apply'),
+            label: const Tx('Apply'),
           ),
       ]),
       const SizedBox(height: 6),
@@ -484,12 +485,12 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
 
   Widget _sl(String label, double v, double min, double max, ValueChanged<double> on) =>
       Row(children: [
-        SizedBox(width: 74, child: Text(label, style: const TextStyle(fontSize: 12))),
+        SizedBox(width: 74, child: Tx(label, style: const TextStyle(fontSize: 12))),
         Expanded(
             child: Slider(value: v.clamp(min, max).toDouble(), min: min, max: max, activeColor: kCyan, onChanged: on)),
         SizedBox(
             width: 30,
-            child: Text(v.round().toString(),
+            child: Tx(v.round().toString(),
                 textAlign: TextAlign.right,
                 style: const TextStyle(fontSize: 12, color: Colors.white60))),
       ]);
@@ -509,7 +510,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
           ),
           const SizedBox(width: 10),
           const Expanded(
-              child: Text('Tap the photo to pick the colour to remove',
+              child: Tx('Tap the photo to pick the colour to remove',
                   style: TextStyle(fontSize: 12, color: Colors.white54))),
         ]),
         _sl('Tolerance', tol, 5, 110, (v) {
@@ -523,7 +524,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
       ];
 
   List<Widget> _autoControls() => [
-        const Text(
+        const Tx(
             'Removes the plain background that touches the photo edges. Works best on one-colour backgrounds.',
             style: TextStyle(fontSize: 12, color: Colors.white54)),
         _sl('Tolerance', autoTol, 5, 140, (v) {
@@ -533,7 +534,7 @@ class _RemoveBgPageState extends State<RemoveBgPage> {
       ];
 
   List<Widget> _eraserControls() => [
-        const Text('Drag on the photo. The circle above your finger shows the exact spot.',
+        const Tx('Drag on the photo. The circle above your finger shows the exact spot.',
             style: TextStyle(fontSize: 12, color: Colors.white54)),
         _sl('Brush', brush, 10, 160, (v) => setState(() => brush = v)),
       ];

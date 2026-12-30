@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -55,6 +56,7 @@ class _TimelineViewState extends State<TimelineView> {
   }
 
   void _moveUpdate(Item it, double dx) {
+    if (_d0 != null) return;
     final pts = _pts;
     if (pts == null) return;
     _raw += dx / ppm;
@@ -83,6 +85,7 @@ class _TimelineViewState extends State<TimelineView> {
   }
 
   void _trimUpdate(Item it, bool left, double dx) {
+    if (_d0 != null) return;
     final pts = _pts;
     if (pts == null) return;
     final ctl = widget.ctl;
@@ -130,7 +133,7 @@ class _TimelineViewState extends State<TimelineView> {
   }
 
   bool _onScroll(ScrollNotification n) {
-    if (n.metrics.axis != Axis.horizontal) return false;
+    if (n.metrics.axis != Axis.horizontal || _d0 != null) return false;
     final eng = widget.ctl.engine;
     if (n is ScrollStartNotification && n.dragDetails != null) {
       user = true;
@@ -143,8 +146,38 @@ class _TimelineViewState extends State<TimelineView> {
     return false;
   }
 
+  final _pts = <int, Offset>{};
+  double? _d0; // finger distance when the pinch began
+  double _pps0 = 60;
+  bool _vert = false;
+
+  Offset get _gap => _pts.values.first - _pts.values.last;
+
+  void _down(PointerDownEvent e) {
+    _pts[e.pointer] = e.localPosition;
+    if (_pts.length != 2) return;
+    _vert = _gap.dy.abs() > _gap.dx.abs();
+    if (_vert && !L.vpinch) return;
+    user = false;
+    _pps0 = pps;
+    setState(() => _d0 = math.max((_vert ? _gap.dy : _gap.dx).abs(), 40.0));
+  }
+
+  void _move(PointerMoveEvent e) {
+    if (!_pts.containsKey(e.pointer)) return;
+    _pts[e.pointer] = e.localPosition;
+    if (_d0 == null || _pts.length != 2) return;
+    final d = math.max((_vert ? _gap.dy : _gap.dx).abs(), 20.0);
+    _zoom(_pps0 * d / _d0! / pps);
+  }
+
+  void _up(PointerEvent e) {
+    _pts.remove(e.pointer);
+    if (_pts.length < 2 && _d0 != null) setState(() => _d0 = null);
+  }
+
   void _zoom(double f) {
-    setState(() => pps = (pps * f).clamp(12.0, 260.0).toDouble());
+    setState(() => pps = (pps * f).clamp(12.0, 400.0).toDouble());
     WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
   }
 
@@ -157,13 +190,18 @@ class _TimelineViewState extends State<TimelineView> {
         final vw = box.maxWidth;
         final total = ctl.project.totalMs;
         final contentW = vw + total * ppm;
-        return Stack(children: [
+        return Listener(
+            onPointerDown: _down,
+            onPointerMove: _move,
+            onPointerUp: _up,
+            onPointerCancel: _up,
+            child: Stack(children: [
           NotificationListener<ScrollNotification>(
             onNotification: _onScroll,
             child: SingleChildScrollView(
               controller: sc,
               scrollDirection: Axis.horizontal,
-              physics: const ClampingScrollPhysics(),
+              physics: _d0 != null ? const NeverScrollableScrollPhysics() : const ClampingScrollPhysics(),
               child: SizedBox(
                 width: contentW,
                 height: box.maxHeight,
@@ -171,7 +209,9 @@ class _TimelineViewState extends State<TimelineView> {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => ctl.select(null),
-                    child: SingleChildScrollView(child: _tracks(vw, total)),
+                    child: SingleChildScrollView(
+                        physics: _d0 != null ? const NeverScrollableScrollPhysics() : null,
+                        child: _tracks(vw, total)),
                   ),
                   // yellow snap guide (rebuilds only when the snap changes)
                   ValueListenableBuilder<int?>(
@@ -202,7 +242,7 @@ class _TimelineViewState extends State<TimelineView> {
               _zb(Icons.add, () => _zoom(1.4)),
             ]),
           ),
-        ]);
+        ]));
       }),
     );
   }
@@ -276,7 +316,7 @@ class _TimelineViewState extends State<TimelineView> {
                 Positioned(
                     left: 6,
                     bottom: 3,
-                    child: Text(fmtMs(it.durMs),
+                    child: Tx(fmtMs(it.durMs),
                         style: const TextStyle(fontSize: 10, shadows: [
                           Shadow(blurRadius: 3, color: Colors.black)
                         ]))),
@@ -400,7 +440,7 @@ class _TimelineViewState extends State<TimelineView> {
                 Icon(ic, size: 13, color: dark ? Colors.black : Colors.white),
                 const SizedBox(width: 3),
                 Expanded(
-                    child: Text(label,
+                    child: Tx(label,
                         maxLines: 1,
                         overflow: TextOverflow.clip,
                         style: TextStyle(

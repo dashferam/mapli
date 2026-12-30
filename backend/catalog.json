@@ -1,0 +1,59 @@
+{
+ "animations": [
+  {
+   "id": "fade_in",
+   "name": "Fade In",
+   "category": "Basic",
+   "type": "in",
+   "version": 1,
+   "engine": 1,
+   "url": "packages/fade_in.json",
+   "size": 11,
+   "sha256": "3322ac775ade08eda7580d172c79224efae669d051bf1b56ae39a3276c3fcaea"
+  },
+  {
+   "id": "slide_out",
+   "name": "Slide Out",
+   "category": "Basic",
+   "type": "out",
+   "version": 1,
+   "engine": 1,
+   "url": "packages/slide_out.json",
+   "size": 9,
+   "sha256": "67fdd8e62d133264096161a5d3bc94d865fd00b5b385d81a7853ca3607476f73"
+  },
+  {
+   "id": "shake_in",
+   "name": "Shake",
+   "category": "Vibration",
+   "type": "in",
+   "version": 1,
+   "engine": 1,
+   "url": "packages/shake_in.json",
+   "size": 27,
+   "sha256": "079a1185996cc34d3e519d785fe741fb795782bfdf0423e02ee34039c93debca"
+  },
+  {
+   "id": "flash_combo",
+   "name": "Flash",
+   "category": "Light",
+   "type": "combo",
+   "version": 1,
+   "engine": 1,
+   "url": "packages/flash_combo.json",
+   "size": 26,
+   "sha256": "807ea741d068061811a18ca8a23afe2e1d36aebf90e5fc96a2cb49c333ebc785"
+  },
+  {
+   "id": "zoom_in",
+   "name": "Punch Zoom",
+   "category": "Trading",
+   "type": "in",
+   "version": 1,
+   "engine": 1,
+   "url": "packages/zoom_in.json",
+   "size": 25,
+   "sha256": "057b557abe4f23f4000b523ee9bd1dafd47aa9edeb9ad2f14895a2c358907a40"
+  }
+ ]
+}

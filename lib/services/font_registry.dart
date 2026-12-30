@@ -153,11 +153,9 @@ class FontRegistry {
   /// it. Returns an error message or null (also null when cancelled).
   static Future<String?> addUserFont() async {
     try {
-      // works with both file_picker result shapes (list or object with .files)
-      final dynamic r = await FilePicker.platform.pickFiles(type: FileType.any);
-      final List files = r == null ? const [] : (r is List ? r : r.files as List);
-      if (files.isEmpty) return null;
-      final dynamic pf = files.first;
+      final r = await FilePicker.platform.pickFiles(type: FileType.any);
+      if (r == null || r.files.isEmpty) return null;
+      final pf = r.files.first;
       final src = pf.path;
       if (src == null) return 'Could not read the file';
       final dot = pf.name.lastIndexOf('.');

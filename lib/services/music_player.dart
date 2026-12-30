@@ -216,11 +216,9 @@ class MusicPlayer {
   /// Returns an error message or null (also null when cancelled).
   Future<String?> importFromFiles() async {
     try {
-      // works with both file_picker result shapes (list or object with .files)
-      final dynamic r = await FilePicker.platform.pickFiles(type: FileType.audio);
-      final List files = r == null ? const [] : (r is List ? r : r.files as List);
-      if (files.isEmpty) return null;
-      final dynamic pf = files.first;
+      final r = await FilePicker.platform.pickFiles(type: FileType.audio);
+      if (r == null || r.files.isEmpty) return null;
+      final pf = r.files.first;
       final src = pf.path;
       if (src == null) return 'Could not read the file';
       final base = await getApplicationDocumentsDirectory();

@@ -1,7 +1,7 @@
 name: mapli
 description: Mapli video editor
 publish_to: none
-version: 0.5.0+5
+version: 1.1.0+4
 environment:
   sdk: ">=3.3.0 <4.0.0"
 dependencies:
@@ -9,13 +9,13 @@ dependencies:
     sdk: flutter
   photo_manager: ^3.6.0
   video_player: ^2.9.0
+  crypto: ^3.0.3
+  google_mlkit_translation: ^1.0.2
   path_provider: ^2.1.0
   # Community-maintained fork of the retired ffmpeg_kit_flutter (see README)
   ffmpeg_kit_flutter_new: 4.6.1
   # only used by the "Add font" button (system file picker, works offline)
   file_picker: ^13.4.1
-  # Lottie renderer for the online animation library (LottieFiles)
-  lottie: ^3.1.2
 flutter:
   uses-material-design: true
   assets:

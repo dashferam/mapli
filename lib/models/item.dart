@@ -26,9 +26,6 @@ class Item {
   double brightness = 0, contrast = 1, saturation = 1, warmth = 0, opacity = 1;
   String filter = 'none', effect = 'none', mask = 'none';
   String animIn = 'none', animOut = 'none';
-  // downloaded Lottie animation layered on the clip ('' = none); slot = 'in' | 'out'
-  String lottiePath = '', lottieName = '', lottieSlot = 'in'; // slot: in | out | fx
-  bool keyBlack = false; // overlay footage on black: drop the black (screen-like)
   double cropL = 0, cropT = 0, cropR = 0, cropB = 0;
   int rot = 0;
   bool flipH = false, flipV = false, fill = false;
@@ -61,8 +58,7 @@ class Item {
         'linkId': linkId, 'volume': volume, 'brightness': brightness,
         'contrast': contrast, 'saturation': saturation, 'warmth': warmth,
         'opacity': opacity, 'filter': filter, 'effect': effect, 'mask': mask,
-        'animIn': animIn, 'animOut': animOut, 'lottiePath': lottiePath,
-        'lottieName': lottieName, 'lottieSlot': lottieSlot, 'keyBlack': keyBlack, 'cropL': cropL, 'cropT': cropT,
+        'animIn': animIn, 'animOut': animOut, 'cropL': cropL, 'cropT': cropT,
         'cropR': cropR, 'cropB': cropB, 'rot': rot, 'flipH': flipH,
         'flipV': flipV, 'fill': fill, 'scale': scale, 'ox': ox, 'oy': oy,
         'oscale': oscale, 'text': text, 'color': color, 'size': size,
@@ -95,10 +91,6 @@ class Item {
     it.mask = (j['mask'] as String?) ?? 'none';
     it.animIn = (j['animIn'] as String?) ?? 'none';
     it.animOut = (j['animOut'] as String?) ?? 'none';
-    it.lottiePath = (j['lottiePath'] as String?) ?? '';
-    it.lottieName = (j['lottieName'] as String?) ?? '';
-    it.lottieSlot = (j['lottieSlot'] as String?) ?? 'in';
-    it.keyBlack = (j['keyBlack'] as bool?) ?? false;
     it.cropL = _d(j['cropL'], 0);
     it.cropT = _d(j['cropT'], 0);
     it.cropR = _d(j['cropR'], 0);
@@ -200,7 +192,7 @@ class Project {
     return null;
   }
 
-  Size canvas({int short = 1080}) {
+  Size canvas() {
     double r = 16 / 9;
     final opt = kAspects.firstWhere((a) => a.id == aspect,
         orElse: () => kAspects.first);
@@ -218,13 +210,13 @@ class Project {
     r = r.clamp(0.4, 2.5).toDouble();
     double w, h;
     if (r >= 1) {
-      h = short.toDouble();
-      w = (short * r / 2).round() * 2.0;
+      h = 1080;
+      w = (1080 * r / 2).round() * 2.0;
     } else {
-      w = short.toDouble();
-      h = (short / r / 2).round() * 2.0;
+      w = 1080;
+      h = (1080 / r / 2).round() * 2.0;
     }
-    return Size(math.min(w, (short * 7 / 3 / 2).floorToDouble() * 2), h);
+    return Size(math.min(w, 2520.0), h);
   }
 
   Map<String, dynamic> toJson() => {

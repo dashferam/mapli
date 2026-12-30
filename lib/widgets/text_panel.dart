@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import '../models/item.dart';
 import '../models/text_fx.dart';
@@ -123,7 +124,7 @@ class _TextPanelState extends State<_TextPanel> {
         decoration: BoxDecoration(
             border: Border(
                 bottom: BorderSide(color: on ? kCyan : Colors.transparent, width: 2))),
-        child: Text(_tabs[i],
+        child: Tx(_tabs[i],
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: on ? FontWeight.w600 : FontWeight.w400,
@@ -142,7 +143,7 @@ class _TextPanelState extends State<_TextPanel> {
         return _effects();
       case 3:
         return const Center(
-            child: Text('Animations: coming soon', style: TextStyle(color: Colors.white38)));
+            child: Tx('Animations: coming soon', style: TextStyle(color: Colors.white38)));
       default:
         return FontTab(ctl: ctl, item: it);
     }
@@ -183,7 +184,7 @@ class _TextPanelState extends State<_TextPanel> {
           ]),
           const SizedBox(height: 8),
           Row(children: [
-            const SizedBox(width: 56, child: Text('Size', style: TextStyle(fontSize: 13))),
+            const SizedBox(width: 56, child: Tx('Size', style: TextStyle(fontSize: 13))),
             Expanded(
               child: Slider(
                 value: it.size.clamp(.03, .3).toDouble(),
@@ -195,12 +196,12 @@ class _TextPanelState extends State<_TextPanel> {
             ),
             SizedBox(
                 width: 32,
-                child: Text((it.size * 100).round().toString(),
+                child: Tx((it.size * 100).round().toString(),
                     textAlign: TextAlign.right,
                     style: const TextStyle(fontSize: 12, color: Colors.white60))),
           ]),
           Row(children: [
-            const Text('Bold'),
+            const Tx('Bold'),
             Switch(
                 value: it.bold,
                 activeColor: kCyan,
@@ -239,7 +240,7 @@ class _TextPanelState extends State<_TextPanel> {
           child: OverlayRenderer.textWidget(s, 190),
         ),
         const SizedBox(height: 4),
-        Text(p.label, style: const TextStyle(fontSize: 11)),
+        Tx(p.label, style: const TextStyle(fontSize: 11)),
       ]),
     );
   }

@@ -1,7 +1,7 @@
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import '../models/item.dart';
 import '../services/export_service.dart';
-import '../services/export_settings.dart';
 import '../theme.dart';
 
 class ExportDialog extends StatefulWidget {
@@ -44,24 +44,22 @@ class _ExportDialogState extends State<ExportDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: kPanel,
-      title: Text(error != null ? 'Export failed' : done ? 'Saved' : 'Exporting ${ExportSettings.label}'),
+      title: Tx(error != null ? 'Export failed' : done ? 'Saved' : 'Exporting 1080p'),
       content: error != null
           ? SingleChildScrollView(
-              child: Text(error!, style: const TextStyle(fontSize: 12, color: Colors.white70)))
+              child: Tx(error!, style: const TextStyle(fontSize: 12, color: Colors.white70)))
           : done
-              ? Text('The video was saved to your gallery (Movies/Mapli).'
-                  '${svc.outBytes > 0 ? '\nSize: ${ExportSettings.fmtMb(svc.outBytes / 1048576)}' : ''}'
-                  '${svc.notes.isNotEmpty ? '\n${svc.notes}' : ''}')
+              ? const Tx('The video was saved to your gallery (Movies/Mapli).')
               : Column(mainAxisSize: MainAxisSize.min, children: [
                   LinearProgressIndicator(value: progress, color: kCyan, backgroundColor: Colors.white12),
                   const SizedBox(height: 12),
-                  Text('$stage  ${(progress * 100).round()}%'),
+                  Tx('$stage  ${(progress * 100).round()}%'),
                 ]),
       actions: [
         if (!done && error == null)
-          TextButton(onPressed: svc.cancel, child: const Text('Cancel')),
+          TextButton(onPressed: svc.cancel, child: const Tx('Cancel')),
         if (done || error != null)
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Tx('OK')),
       ],
     );
   }

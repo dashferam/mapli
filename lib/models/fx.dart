@@ -98,22 +98,6 @@ const kEffects = [
   ['negative', 'Negative'],
   ['shake', 'Shake'],
 ];
-class FxDef {
-  final String id, name, cat;
-  const FxDef(this.id, this.name, this.cat);
-}
-
-/// Built-in (Mapli) effects: pure maths, work in preview AND export.
-const kFxDefs = [
-  FxDef('blur', 'Blur', 'Basic'),
-  FxDef('vignette', 'Vignette', 'Basic'),
-  FxDef('negative', 'Negative', 'Basic'),
-  FxDef('shake', 'Shake', 'Motion'),
-  FxDef('zoompunch', 'Zoom Punch', 'Motion'),
-  FxDef('flash', 'Flash', 'Light'),
-];
-const kFxCats = ['Trending', 'Basic', 'Motion', 'Light'];
-
 const kAnims = [
   ['none', 'None'],
   ['fade', 'Fade'],

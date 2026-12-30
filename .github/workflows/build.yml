@@ -16,7 +16,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --release --split-per-abi
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter build apk --release --split-per-abi --dart-define=ANIM_API=${{ vars.ANIM_API }}
       - uses: actions/upload-artifact@v4
         with:
           name: mapli-apk

@@ -1,3 +1,5 @@
+import 'settings.dart';
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 import '../models/item.dart';
@@ -13,7 +15,6 @@ import '../widgets/progress_line.dart';
 import '../widgets/text_panel.dart';
 import '../widgets/timeline_view.dart';
 import '../widgets/tool_sheets.dart';
-import '../widgets/export_settings_sheet.dart';
 import 'export_dialog.dart';
 import 'picker_screen.dart';
 
@@ -228,19 +229,13 @@ class _EditorPageState extends State<EditorPage> {
             child: Row(children: [
               IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context)),
               const Spacer(),
-              IconButton(
-                  icon: const Icon(Icons.settings),
-                  onPressed: () {
-                    _panel?.close();
-                    showExportSettings(context, ctl.project);
-                  }),
-              const SizedBox(width: 4),
+              settingsButton(context),
               GestureDetector(
                 onTap: _export,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                   decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(10)),
-                  child: const Text('Export', style: TextStyle(fontWeight: FontWeight.w600)),
+                  child: const Tx('Export', style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
               ),
             ]),
@@ -259,7 +254,7 @@ class _EditorPageState extends State<EditorPage> {
                   valueListenable: eng.time,
                   builder: (_, t, __) => AnimatedBuilder(
                     animation: ctl,
-                    builder: (_, __) => Text('${fmtMs(t)} / ${fmtMs(ctl.project.totalMs)}',
+                    builder: (_, __) => Tx('${fmtMs(t)} / ${fmtMs(ctl.project.totalMs)}',
                         style: const TextStyle(color: Colors.white60)),
                   ),
                 ),
@@ -323,7 +318,7 @@ class _EditorPageState extends State<EditorPage> {
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                           Icon(t.icon, size: 26),
                           const SizedBox(height: 5),
-                          Text(t.name,
+                          Tx(t.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 11)),

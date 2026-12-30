@@ -1,3 +1,4 @@
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 import '../services/media_service.dart';
@@ -60,7 +61,7 @@ class _PickerPageState extends State<PickerPage> {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: kBg,
-          title: const Text('Select'),
+          title: const Tx('Select'),
           bottom: const TabBar(
               indicatorColor: kCyan,
               tabs: [Tab(text: 'Photos'), Tab(text: 'Videos')]),
@@ -72,13 +73,13 @@ class _PickerPageState extends State<PickerPage> {
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                     const Padding(
                       padding: EdgeInsets.all(24),
-                      child: Text(
+                      child: Tx(
                           'Mapli needs access to your photos and videos.',
                           textAlign: TextAlign.center),
                     ),
                     ElevatedButton(
                         onPressed: PhotoManager.openSetting,
-                        child: const Text('Open settings')),
+                        child: const Tx('Open settings')),
                   ]))
                 : TabBarView(children: [_grid(photos, false), _grid(videos, true)]),
         bottomNavigationBar: Container(
@@ -120,7 +121,7 @@ class _PickerPageState extends State<PickerPage> {
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14)),
               onPressed: sel.isEmpty ? null : () => Navigator.pop(context, sel),
-              child: Text(widget.single ? 'Select' : 'Add (${sel.length})'),
+              child: Tx(widget.single ? 'Select' : 'Add (${sel.length})'),
             ),
           ]),
         ),
@@ -174,7 +175,7 @@ class _PagedGridState extends State<_PagedGrid>
     final items = widget.pager.items;
     if (items.isEmpty) {
       return Center(
-          child: Text(widget.pager.end ? 'Nothing found' : 'Loading...',
+          child: Tx(widget.pager.end ? 'Nothing found' : 'Loading...',
               style: const TextStyle(color: Colors.white54)));
     }
     return GridView.builder(
@@ -197,7 +198,7 @@ class _PagedGridState extends State<_PagedGrid>
               Positioned(
                 right: 5,
                 bottom: 4,
-                child: Text(fmt(a.duration),
+                child: Tx(fmt(a.duration),
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -210,7 +211,7 @@ class _PagedGridState extends State<_PagedGrid>
                 radius: 11,
                 backgroundColor: n >= 0 ? kBlue : Colors.black38,
                 child: n >= 0 && !widget.single
-                    ? Text('${n + 1}', style: const TextStyle(fontSize: 12))
+                    ? Tx('${n + 1}', style: const TextStyle(fontSize: 12))
                     : (n >= 0 ? const Icon(Icons.check, size: 14) : null),
               ),
             ),
@@ -266,17 +267,17 @@ class _AudioPickerPageState extends State<AudioPickerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(backgroundColor: kBg, title: const Text('Audio')),
+      appBar: AppBar(backgroundColor: kBg, title: const Tx('Audio')),
       body: granted == null
           ? const Center(child: CircularProgressIndicator(color: kCyan))
           : granted == false
               ? Center(
                   child: ElevatedButton(
                       onPressed: PhotoManager.openSetting,
-                      child: const Text('Allow audio access')))
+                      child: const Tx('Allow audio access')))
               : pager.items.isEmpty
                   ? const Center(
-                      child: Text('No audio files found',
+                      child: Tx('No audio files found',
                           style: TextStyle(color: Colors.white54)))
                   : ListView.builder(
                       controller: sc,
@@ -285,9 +286,9 @@ class _AudioPickerPageState extends State<AudioPickerPage> {
                         final a = pager.items[i];
                         return ListTile(
                           leading: const Icon(Icons.music_note, color: kCyan),
-                          title: Text(a.title ?? 'Audio ${i + 1}',
+                          title: Tx(a.title ?? 'Audio ${i + 1}',
                               maxLines: 1, overflow: TextOverflow.ellipsis),
-                          trailing: Text(fmt(a.duration),
+                          trailing: Tx(fmt(a.duration),
                               style: const TextStyle(color: Colors.white60)),
                           onTap: () => Navigator.pop(context, a),
                         );

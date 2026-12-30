@@ -1,4 +1,6 @@
+import '../services/l10n.dart';
 import 'package:flutter/material.dart';
+import 'anim_sheet.dart';
 import 'package:photo_manager/photo_manager.dart';
 import '../models/fx.dart';
 import '../models/item.dart';
@@ -6,8 +8,6 @@ import '../screens/picker_screen.dart';
 import '../services/editor_controller.dart';
 import '../services/media_service.dart';
 import '../theme.dart';
-import 'anim_panel.dart';
-import 'effects_panel.dart';
 import 'asset_thumb.dart';
 
 Future<void> _sheet(BuildContext c, EditorController ctl, Widget Function(BuildContext) b,
@@ -29,13 +29,13 @@ Future<void> _sheet(BuildContext c, EditorController ctl, Widget Function(BuildC
 
 Widget _title(String t) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Text(t, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)));
+    child: Tx(t, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)));
 
 Widget _slider(EditorController ctl, String label, double v, double min, double max,
     void Function(double) set,
     {String Function(double)? show}) {
   return Row(children: [
-    SizedBox(width: 86, child: Text(label, style: const TextStyle(fontSize: 13))),
+    SizedBox(width: 86, child: Tx(label, style: const TextStyle(fontSize: 13))),
     Expanded(
       child: Slider(
         value: v.clamp(min, max).toDouble(),
@@ -48,7 +48,7 @@ Widget _slider(EditorController ctl, String label, double v, double min, double 
     ),
     SizedBox(
         width: 44,
-        child: Text(show != null ? show(v) : v.toStringAsFixed(2),
+        child: Tx(show != null ? show(v) : v.toStringAsFixed(2),
             textAlign: TextAlign.right,
             style: const TextStyle(fontSize: 12, color: Colors.white60))),
   ]);
@@ -60,7 +60,7 @@ Widget _chips(List<List<String>> opts, String cur, void Function(String) on) => 
       children: [
         for (final o in opts)
           ChoiceChip(
-            label: Text(o[1]),
+            label: Tx(o[1]),
             selected: cur == o[0],
             selectedColor: alpha(kPurple, .6),
             onSelected: (_) => on(o[0]),
@@ -116,7 +116,7 @@ void showAdjust(BuildContext c, EditorController ctl) {
                     it.saturation = 1;
                     it.warmth = 0;
                   }),
-              child: const Text('Reset')),
+              child: const Tx('Reset')),
         ),
       ]));
 }
@@ -155,7 +155,7 @@ void showFilters(BuildContext c, EditorController ctl) {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(f.name, style: const TextStyle(fontSize: 11)),
+                  Tx(f.name, style: const TextStyle(fontSize: 11)),
                 ]),
               );
             },
@@ -195,7 +195,7 @@ void showCrop(BuildContext c, EditorController ctl) {
               onPressed: () => ctl.commit(() {
                     it.cropL = it.cropR = it.cropT = it.cropB = 0;
                   }),
-              child: const Text('Reset')),
+              child: const Tx('Reset')),
         ),
       ]));
 }
@@ -235,7 +235,7 @@ Widget _tb(IconData i, String l, VoidCallback f, {bool on = false, int turns = 0
           child: RotatedBox(quarterTurns: turns, child: Icon(i)),
         ),
         const SizedBox(height: 4),
-        Text(l, style: const TextStyle(fontSize: 11)),
+        Tx(l, style: const TextStyle(fontSize: 11)),
       ]),
     );
 
@@ -247,7 +247,7 @@ void showMask(BuildContext c, EditorController ctl) {
         _title('Mask'),
         _chips(kMasks, it.mask, (v) => ctl.commit(() => it.mask = v)),
         const SizedBox(height: 6),
-        const Text('Circle mask is slow to export (see README).',
+        const Tx('Circle mask is slow to export (see README).',
             style: TextStyle(fontSize: 11, color: Colors.white38)),
       ]));
 }
@@ -256,14 +256,17 @@ void showMask(BuildContext c, EditorController ctl) {
 void showAnimations(BuildContext c, EditorController ctl) {
   final it = target(c, ctl);
   if (it == null) return;
-  showAnimationPanel(c, ctl, it);
+  _sheet(c, ctl, (_) => AnimSheet(ctl, it));
 }
 
 // --------------------------------------------------------------- Effects
 void showEffects(BuildContext c, EditorController ctl) {
-  final it = target(c, ctl, visual: true);
+  final it = target(c, ctl, visual: true, mainOnly: true);
   if (it == null) return;
-  showEffectsPanel(c, ctl, it);
+  _sheet(c, ctl, (_) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _title('Effects'),
+        _chips(kEffects, it.effect, (v) => ctl.commit(() => it.effect = v)),
+      ]));
 }
 
 // ---------------------------------------------------------- Aspect ratio
@@ -326,7 +329,7 @@ void showText(BuildContext c, EditorController ctl) {
           draft.size = v;
         }, show: (v) => (v * 100).round().toString()),
         Row(children: [
-          const Text('Bold'),
+          const Tx('Bold'),
           Switch(
               value: draft.bold,
               activeColor: kCyan,
@@ -344,10 +347,10 @@ void showText(BuildContext c, EditorController ctl) {
                 ctl.addFloating(draft);
                 Navigator.pop(ctx);
               },
-              child: const Text('Add'),
+              child: const Tx('Add'),
             ),
           if (editing)
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Done')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Tx('Done')),
         ]),
       ]));
 }
@@ -379,7 +382,7 @@ void showStickers(BuildContext c, EditorController ctl) {
                   ctl.addFloating(it);
                   Navigator.pop(ctx);
                 },
-                child: Center(child: Text(e, style: const TextStyle(fontSize: 26))),
+                child: Center(child: Tx(e, style: const TextStyle(fontSize: 26))),
               ),
           ],
         ),
@@ -397,7 +400,7 @@ void showAudio(BuildContext c, EditorController ctl) {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.library_music, color: kCyan),
-          title: const Text('Add audio from phone'),
+          title: const Tx('Add audio from phone'),
           onTap: () async {
             Navigator.pop(ctx);
             final a = await Navigator.push<AssetEntity>(
@@ -414,9 +417,9 @@ void showAudio(BuildContext c, EditorController ctl) {
             TextButton.icon(
                 onPressed: () => ctl.commit(() => volTarget.volume = volTarget.volume == 0 ? 1 : 0),
                 icon: Icon(volTarget.volume == 0 ? Icons.volume_up : Icons.volume_off),
-                label: Text(volTarget.volume == 0 ? 'Unmute clip' : 'Mute clip')),
+                label: Tx(volTarget.volume == 0 ? 'Unmute clip' : 'Mute clip')),
         ] else
-          const Text('Select a video clip or an audio track to change its volume.',
+          const Tx('Select a video clip or an audio track to change its volume.',
               style: TextStyle(fontSize: 12, color: Colors.white38)),
       ]));
 }
