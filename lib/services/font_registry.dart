@@ -153,9 +153,8 @@ class FontRegistry {
   /// it. Returns an error message or null (also null when cancelled).
   static Future<String?> addUserFont() async {
     try {
-      final r = await FilePicker.platform.pickFiles(type: FileType.any);
-      if (r == null || r.files.isEmpty) return null;
-      final pf = r.files.first;
+      final pf = await FilePicker.pickFile(type: FileType.any);
+      if (pf == null) return null;
       final src = pf.path;
       if (src == null) return 'Could not read the file';
       final dot = pf.name.lastIndexOf('.');

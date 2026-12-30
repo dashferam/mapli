@@ -26,7 +26,7 @@ class _TimelineViewState extends State<TimelineView> {
   // ---- snapping (magnet) ---------------------------------------------------
   /// time (ms) of the yellow guide line while a drag is snapped, else null
   final ValueNotifier<int?> snapLine = ValueNotifier(null);
-  SnapPoints? _pts;
+  SnapPoints? _snapPts;
   double _raw = 0; // un-snapped drag distance in ms
   int _s0 = 0, _e0 = 0; // start / end of the dragged clip when the drag began
   int? _lastLine;
@@ -36,7 +36,7 @@ class _TimelineViewState extends State<TimelineView> {
   void _dragStart(Item it) {
     final ctl = widget.ctl;
     ctl.begin();
-    _pts = snapPointsFor(ctl.project, it, ctl.engine.time.value);
+    _snapPts = snapPointsFor(ctl.project, it, ctl.engine.time.value);
     _raw = 0;
     _s0 = ctl.project.startOf(it);
     _e0 = ctl.project.endOf(it);
@@ -44,7 +44,7 @@ class _TimelineViewState extends State<TimelineView> {
   }
 
   void _dragEnd() {
-    _pts = null;
+    _snapPts = null;
     _lastLine = null;
     snapLine.value = null;
   }
@@ -57,7 +57,7 @@ class _TimelineViewState extends State<TimelineView> {
 
   void _moveUpdate(Item it, double dx) {
     if (_d0 != null) return;
-    final pts = _pts;
+    final pts = _snapPts;
     if (pts == null) return;
     _raw += dx / ppm;
     final want = _s0 + _raw.round();
@@ -86,7 +86,7 @@ class _TimelineViewState extends State<TimelineView> {
 
   void _trimUpdate(Item it, bool left, double dx) {
     if (_d0 != null) return;
-    final pts = _pts;
+    final pts = _snapPts;
     if (pts == null) return;
     final ctl = widget.ctl;
     _raw += dx / ppm;
