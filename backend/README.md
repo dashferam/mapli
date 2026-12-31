@@ -1,4 +1,4 @@
-Static API: host this folder on any HTTPS host (e.g. GitHub Pages).
-GitHub repo variable ANIM_API = full URL of catalog.json.
-New animation: add packages/<id>.json and a catalog entry with size (bytes) and sha256sum; raise version on changes.
-Params: fade, zoom, x, y, rot, shake, flash, dur (ms). Optional catalog field: thumb (image URL).
+Catalog served from GitHub (repo must be public).
+Add an animation: edit tools/make_catalog.py, run it, git push. No new APK needed.
+Only fade/zoom/x/y/rot/shake/flash presets are supported by engine 1.
+All presets here are original to Mapli (CC0-1.0).

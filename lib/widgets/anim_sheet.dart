@@ -92,9 +92,7 @@ class _S extends State<AnimSheet> {
                     selected: cur == s,
                     onSelected: (_) => setState(() => on(s))))
         ]));
-    return SizedBox(
-        height: 300,
-        child: Column(children: [
+    return Column(children: [
           Row(children: [
             TextButton(onPressed: () => setState(() => local = false), child: const Tx('Library')),
             TextButton(onPressed: () => setState(() => local = true), child: const Tx('Downloads')),
@@ -105,20 +103,22 @@ class _S extends State<AnimSheet> {
           chips(const ['in', 'out', 'combo'], type, (s) => type = s),
           Expanded(
               child: !local && error != null
-                  ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  ? Center(
+                      child: SingleChildScrollView(
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
                       Tx(error!, textAlign: TextAlign.center),
+                      TextButton(onPressed: _load, child: const Tx('Retry')),
                       FilledButton(
                           style: FilledButton.styleFrom(backgroundColor: Colors.blue),
                           onPressed: () => setState(() => local = true),
                           child: const Tx('Downloads')),
-                      TextButton(onPressed: _load, child: const Tx('Retry')),
-                    ])
+                    ])))
                   : !local && remote == null
                       ? const Center(child: CircularProgressIndicator())
                       : list.isEmpty
                           ? const Center(child: Tx('No animations here yet'))
                           : GridView.count(crossAxisCount: 4, children: [for (final e in list) _tile(e)])),
-        ]));
+        ]);
   }
 
   Widget _tile(Map<String, dynamic> e) {

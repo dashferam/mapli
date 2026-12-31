@@ -5,7 +5,11 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
-const kAnimApi = String.fromEnvironment('ANIM_API');
+const _envApi = String.fromEnvironment('ANIM_API');
+// An empty repo variable falls back to the catalog stored in this repository.
+const kAnimApi = _envApi == ''
+    ? 'https://raw.githubusercontent.com/dashferam/mapli/main/backend/catalog.json'
+    : _envApi;
 const kAnimEngine = 1;
 const kAnimCats = ['All', 'Trading', 'Glitch', 'Light', 'Basic', '3D', 'Vibration', 'Mask'];
 const _limits = {'fade': 1.0, 'zoom': 1.0, 'x': 1.0, 'y': 1.0, 'rot': 3.15, 'shake': .1, 'flash': .8};

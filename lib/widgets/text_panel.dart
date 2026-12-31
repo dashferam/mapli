@@ -5,6 +5,7 @@ import '../models/text_fx.dart';
 import '../services/editor_controller.dart';
 import '../services/overlay_renderer.dart';
 import '../theme.dart';
+import 'drag_panel.dart';
 import 'font_tab.dart';
 
 const _palette = [
@@ -83,8 +84,8 @@ class _TextPanelState extends State<_TextPanel> {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: SizedBox(
-        height: 292,
+      child: DragPanel(
+        min: 310,
         child: Column(children: [
           SizedBox(
             height: 42,

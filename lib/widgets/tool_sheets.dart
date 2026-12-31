@@ -1,3 +1,4 @@
+import 'drag_panel.dart';
 import '../services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'anim_sheet.dart';
@@ -11,19 +12,24 @@ import '../theme.dart';
 import 'asset_thumb.dart';
 
 Future<void> _sheet(BuildContext c, EditorController ctl, Widget Function(BuildContext) b,
-    {double? height}) {
+    {double? height, double? drag}) {
   return showModalBottomSheet(
     context: c,
     backgroundColor: kPanel,
     isScrollControlled: true,
     barrierColor: Colors.black26,
-    builder: (ctx) => SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.of(ctx).viewInsets.bottom),
-        child: ListenableBuilder(
-            listenable: ctl, builder: (ctx, _) => SingleChildScrollView(child: b(ctx))),
-      ),
-    ),
+    builder: (ctx) {
+      final body = ListenableBuilder(listenable: ctl, builder: (ctx, _) => b(ctx));
+      return SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, drag == null ? 12 : 0, 16, 12 + MediaQuery.of(ctx).viewInsets.bottom),
+          child: drag == null
+              ? SingleChildScrollView(child: body)
+              : DragPanel(min: drag, child: body),
+        ),
+      );
+    },
   );
 }
 
@@ -256,17 +262,22 @@ void showMask(BuildContext c, EditorController ctl) {
 void showAnimations(BuildContext c, EditorController ctl) {
   final it = target(c, ctl);
   if (it == null) return;
-  _sheet(c, ctl, (_) => AnimSheet(ctl, it));
+  _sheet(c, ctl, (_) => AnimSheet(ctl, it), drag: 318);
 }
 
 // --------------------------------------------------------------- Effects
 void showEffects(BuildContext c, EditorController ctl) {
   final it = target(c, ctl, visual: true, mainOnly: true);
   if (it == null) return;
-  _sheet(c, ctl, (_) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _title('Effects'),
-        _chips(kEffects, it.effect, (v) => ctl.commit(() => it.effect = v)),
-      ]));
+  _sheet(
+      c,
+      ctl,
+      (_) => SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _title('Effects'),
+            _chips(kEffects, it.effect, (v) => ctl.commit(() => it.effect = v)),
+          ])),
+      drag: 170);
 }
 
 // ---------------------------------------------------------- Aspect ratio
